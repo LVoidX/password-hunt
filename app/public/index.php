@@ -7,10 +7,12 @@
  * See the documentation for FastRoute for more information: https://github.com/nikic/FastRoute
  */
 
-require __DIR__ . '/../vendor/autoload.php';
-
 use FastRoute\RouteCollector;
 use function FastRoute\simpleDispatcher;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+session_start();
 
 /**
  * Define the routes for the application.
@@ -18,6 +20,11 @@ use function FastRoute\simpleDispatcher;
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/', ['App\Controllers\HomeController', 'home']);
     $r->addRoute('GET', '/hello/{name}', ['App\Controllers\HelloController', 'greet']);
+    $r->addRoute('GET', '/register', ['App\Controllers\AuthController', 'showRegister']);
+    $r->addRoute('POST', '/register', ['App\Controllers\AuthController', 'register']);
+    $r->addRoute('GET', '/login', ['App\Controllers\AuthController', 'showLogin']);
+    $r->addRoute('POST', '/login', ['App\Controllers\AuthController', 'login']);
+    $r->addRoute('POST', '/logout', ['App\Controllers\AuthController', 'logout']);
 });
 
 /**
