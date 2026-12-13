@@ -1,6 +1,6 @@
 # AGENTS.md
 
-PHP Docker boilerplate used for class learning and as the starting point for student projects.
+PHP Docker application for the Password Hunt student project.
 
 ## Project structure
 
@@ -13,10 +13,21 @@ PHP Docker boilerplate used for class learning and as the starting point for stu
 - `app/db/migrations/`: Phinx migrations (`app/db/seeds/` for seeds)
 - `app/vendor/`: generated and gitignored. The php container runs `composer install` on start if it is missing.
 - `app/public/index.php`: front controller and route definitions
-- `app/src/Controllers/`: `HomeController`, `HelloController`
+- `app/src/Controllers/`: HTTP request handling
+- `app/src/Models/`: domain/data models
+- `app/src/Repositories/`: database access and repository interfaces
+- `app/src/Services/`: application logic and service interfaces
+- `app/src/Views/`: PHP templates for rendering pages
 - `specs/`: specs (`specs/<id>/spec.md`)
 - `.agents/skills/`, `.claude/skills/`: spec workflow skills
 - `skills-lock.json`: where each skill comes from
+
+## Architecture and ownership
+
+- The application follows MVC-style layers: controllers handle requests, services coordinate application logic, repositories access the database, models represent data, and views render responses.
+- Views only display data passed to them. Do not put SQL, database access, or repository calls in views.
+- Escape all dynamic values rendered into HTML with `htmlspecialchars`, including text and attribute values.
+- Luca writes and owns the backend PHP and JavaScript. Keep AI-assisted changes to those areas out of scope unless Luca explicitly asks for them.
 
 ## Dependencies
 
