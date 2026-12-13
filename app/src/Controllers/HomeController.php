@@ -6,14 +6,8 @@ class HomeController
 {
     public function home($vars = [])
     {
-        echo "Welcome home!<br>";
+        $username = $_SESSION['username'] ?? null;
 
-        if (isset($_SESSION['username'])) {
-            echo 'Logged in as ' . htmlspecialchars($_SESSION['username']) . '<br>';
-        } else {
-            echo 'Not logged in<br>';
-        }
-
-        echo '<form method="post" action="/logout"><button type="submit">Log out</button></form>';
+        require __DIR__ . '/../Views/home/index.php';
     }
 }

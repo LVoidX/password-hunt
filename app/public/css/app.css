@@ -19,6 +19,22 @@ main {
 	max-width: 26rem;
 }
 
+/* Cover style home hero. */
+.home-hero {
+	padding-top: 2rem;
+	padding-bottom: 1rem;
+}
+
+.home-lead {
+	max-width: 40rem;
+}
+
+@media (min-width: 768px) {
+	.home-hero {
+		padding-top: 4rem;
+	}
+}
+
 /* Album style target cards. */
 .target-card {
 	transition: border-color 0.15s ease-in-out;
