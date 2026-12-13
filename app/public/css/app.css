@@ -1,0 +1,63 @@
+/* Supplemental styles on top of Bootstrap 5.3 (dark theme). */
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1 0 auto;
+}
+
+/* Sign-in style forms: narrow, centered card. */
+.form-signin {
+	max-width: 26rem;
+}
+
+/* Album style target cards. */
+.target-card {
+	transition: border-color 0.15s ease-in-out;
+}
+
+.target-card:focus-within,
+.target-card:hover {
+	border-color: var(--bs-primary);
+}
+
+/* Navbar wraps on narrow screens instead of collapsing (no JavaScript). */
+.site-nav .navbar-nav {
+	flex-wrap: wrap;
+	row-gap: 0.25rem;
+}
+
+/* Make keyboard focus clearly visible on links that Bootstrap leaves plain. */
+a:focus-visible,
+.nav-link:focus-visible,
+.navbar-brand:focus-visible,
+.btn:focus-visible {
+	outline: 2px solid var(--bs-primary);
+	outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+	.site-nav .container {
+		justify-content: center;
+	}
+
+	.site-nav .navbar-brand {
+		margin-right: 0;
+		width: 100%;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.target-card {
+		transition: none;
+	}
+}
