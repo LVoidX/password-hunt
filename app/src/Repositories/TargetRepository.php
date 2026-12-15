@@ -16,4 +16,14 @@ class TargetRepository extends Repository implements ITargetRepository
 
 		return $statement->fetchAll();
 	}
+
+	public function getById(int $id): ?Target
+	{
+		$statement = $this->pdo->prepare("SELECT id, name, intro FROM targets WHERE id = ?");
+		$statement->execute([$id]);
+		$statement->setFetchMode(\PDO::FETCH_CLASS, Target::class);
+		$target = $statement->fetch();
+
+		return $target === false ? null : $target;
+	}
 }
