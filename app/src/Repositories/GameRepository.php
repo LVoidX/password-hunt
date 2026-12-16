@@ -23,4 +23,20 @@ class GameRepository extends Repository implements IGameRepository
 		$statement = $this->pdo->prepare("INSERT INTO games (user_id, target_id) VALUES (?, ?)");
 		$statement->execute([$userId, $targetId]);
 	}
+
+	public function finish(int $userId, int $targetId): void
+	{
+		$statement = $this->pdo->prepare(
+			"UPDATE games SET finished_at = NOW() WHERE user_id = ? AND target_id = ? AND finished_at IS NULL"
+		);
+		$statement->execute([$userId, $targetId]);
+	}
+
+	public function addHint(int $userId, int $targetId): void
+	{
+		$statement = $this->pdo->prepare(
+			"UPDATE games SET hints_used = hints_used + 1 WHERE user_id = ? AND target_id = ?"
+		);
+		$statement->execute([$userId, $targetId]);
+	}
 }

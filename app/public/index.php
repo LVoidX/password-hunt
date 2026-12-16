@@ -27,6 +27,8 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/logout', ['App\Controllers\AuthController', 'logout']);
     $r->addRoute('GET', '/targets', ['App\Controllers\TargetController', 'index']);
     $r->addRoute('GET', '/targets/{id:\d+}', ['App\Controllers\TargetController', 'show']);
+    $r->addRoute('POST', '/api/targets/{id:\d+}/guess', ['App\Controllers\ApiController', 'guess']);
+    $r->addRoute('POST', '/api/targets/{id:\d+}/hint', ['App\Controllers\ApiController', 'hint']);
 });
 
 /**

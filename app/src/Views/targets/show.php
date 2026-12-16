@@ -32,12 +32,16 @@ require __DIR__ . '/../layout/header.php';
 
 		<section class="container" aria-labelledby="guess-heading">
 			<h2 id="guess-heading" class="h3">Guess the password</h2>
-			<form method="post">
+			<form id="guess-form" method="post" data-target-id="<?= (int) $target->id ?>">
 				<div class="mb-3">
 					<label for="guess" class="form-label">Password guess</label>
 					<input type="text" class="form-control" id="guess" name="guess">
 				</div>
 				<button type="submit" class="btn btn-primary">Submit guess</button>
 			</form>
+			<p id="guess-result" aria-live="polite"></p>
+			<button id="hint-button" type="button" class="btn btn-outline-light">Get hint</button>
+			<ul id="hint-list"></ul>
 		</section>
+		<script src="/js/play.js" defer></script>
 <?php require __DIR__ . '/../layout/footer.php'; ?>

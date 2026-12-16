@@ -26,4 +26,13 @@ class TargetRepository extends Repository implements ITargetRepository
 
 		return $target === false ? null : $target;
 	}
+
+	public function getPasswordHash(int $id): ?string
+	{
+		$statement = $this->pdo->prepare("SELECT password_hash FROM targets WHERE id = ?");
+		$statement->execute([$id]);
+		$passwordHash = $statement->fetchColumn();
+
+		return $passwordHash === false ? null : $passwordHash;
+	}
 }

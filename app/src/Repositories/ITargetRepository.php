@@ -12,4 +12,6 @@ interface ITargetRepository
 	public function getAll(): array;
 
 	public function getById(int $id): ?Target;
+
+	public function getPasswordHash(int $id): ?string;
 }

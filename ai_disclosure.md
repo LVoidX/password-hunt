@@ -1,5 +1,7 @@
 # AI disclosure
 
+Throughout whole project Claude was used as guide with how to write something and how to fix bugs. However code not disclosed here was self-written. 
+
 | Date | Tool used | What for | Where in the code |
 |------|-----------|----------|-------------------|
 | 2026-11-26 | Copilot | Finishing the create events table php | app/db/migrations/20261126132315_create_events_table.php |
